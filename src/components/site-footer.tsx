@@ -6,7 +6,7 @@ import { contactDetails } from "@/data/contact";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-forest text-white">
+    <footer className="border-t-4 border-lime bg-forest text-white">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1.2fr] md:px-8">
         <div>
           <div className="flex items-center gap-3">

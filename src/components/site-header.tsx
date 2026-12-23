@@ -1,14 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Leaf } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { cn, withBasePath } from "@/lib/utils";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
-  { href: "/contact", label: "Contact" },
-] as const;
+import { SiteNav } from "@/components/site-nav";
+import { withBasePath } from "@/lib/utils";
 
 export function SiteHeader() {
   return (
@@ -39,29 +33,7 @@ export function SiteHeader() {
               Group
             </span>
           </Link>
-          <nav
-            className="flex items-center gap-0.5 sm:gap-1"
-            aria-label="Primary"
-          >
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="rounded-full px-3 py-2 text-sm font-medium text-forest/80 transition-colors hover:bg-mint hover:text-leaf max-sm:[&:nth-child(1)]:hidden"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              href="/contact"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "ml-1 hidden h-10 rounded-full bg-leaf px-5 text-sm font-semibold text-white shadow-sm hover:bg-forest sm:inline-flex",
-              )}
-            >
-              Trade enquiry
-            </Link>
-          </nav>
+          <SiteNav />
         </div>
       </header>
     </>

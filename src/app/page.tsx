@@ -7,12 +7,19 @@ import {
   Leaf,
   MessageSquareText,
   PackageCheck,
+  Store,
   Truck,
+  UtensilsCrossed,
+  Warehouse,
 } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { buttonVariants } from "@/components/ui/button";
-import { allProducts } from "@/data/products";
+import {
+  allProducts,
+  boxedProducts,
+  driedProducts,
+} from "@/data/products";
 import { cn, withBasePath } from "@/lib/utils";
 
 const featuredIds = [
@@ -54,6 +61,43 @@ const perks = [
     icon: Boxes,
     title: "Bulk & private label",
     text: "From wholesale sacks to colour-coded gift boxes ready for retail shelves.",
+  },
+];
+
+const audiences = [
+  {
+    icon: Warehouse,
+    title: "Wholesalers",
+    text: "Repeat lines for distributors who need Iranian dried fruit and nuts on a steady UK supply.",
+  },
+  {
+    icon: Store,
+    title: "Retailers",
+    text: "Shelf-ready boxed confectionery and produce that can sit beside everyday grocery lines.",
+  },
+  {
+    icon: UtensilsCrossed,
+    title: "Foodservice",
+    text: "Barberries, dates, figs, and rose buds for kitchens, bakeries, and specialist menus.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Are the prices on the site final?",
+    a: "No. Every product currently shows a £10.00 placeholder. Trade pricing depends on the lines, volumes, and delivery you need.",
+  },
+  {
+    q: "How do I place a wholesale order?",
+    a: "Send a trade enquiry with the products, quantities, and where you need them delivered. We reply with a quote before anything is confirmed.",
+  },
+  {
+    q: "What is in the catalogue?",
+    a: `${driedProducts.length} dried fruit and nut lines from Iran, plus ${boxedProducts.length} boxed confectionery lines for retail gift ranges.`,
+  },
+  {
+    q: "Can you supply private label?",
+    a: "Yes. Tell us if you need bulk packs or your own labelling, and we will include that in the quote.",
   },
 ];
 
@@ -119,7 +163,21 @@ export default function HomePage() {
               AVA Group brings juicy dried fruits, golden nuts, and boxed
               confectionery from Iran to British wholesale partners.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-2">
+              {[
+                `${allProducts.length} catalogue lines`,
+                "Imported in the UK",
+                "Trade quotes",
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full bg-white px-3.5 py-1.5 text-xs font-bold tracking-wide text-forest shadow-sm ring-1 ring-leaf/25"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/products"
                 className={cn(
@@ -190,11 +248,88 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-5 py-20 md:px-8">
+      <section className="px-5 py-16 md:px-8">
+        <div className="mx-auto grid w-full max-w-6xl gap-4 sm:grid-cols-3">
+          {[
+            { value: String(driedProducts.length), label: "Dried fruit & nut lines" },
+            { value: String(boxedProducts.length), label: "Boxed confectionery lines" },
+            { value: "UK", label: "Imported and distributed here" },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-3xl bg-forest px-6 py-7 text-center text-white shadow-lg shadow-forest/20"
+            >
+              <p className="font-display text-4xl font-bold text-lime md:text-5xl">
+                {stat.value}
+              </p>
+              <p className="mt-2 text-sm font-semibold text-white/80">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="px-5 pb-8 md:px-8">
+        <div className="mx-auto grid w-full max-w-6xl gap-6 lg:grid-cols-2">
+          <Reveal>
+            <Link
+              href="/products#dried"
+              className="group relative block min-h-72 overflow-hidden rounded-[2rem] shadow-xl shadow-forest/15"
+            >
+              <Image
+                src={withBasePath("/products/mixed-dried-fruit.jpg")}
+                alt="Mixed Iranian dried fruit"
+                fill
+                sizes="(max-width: 1024px) 100vw, 560px"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/35 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-7 text-white">
+                <p className="text-sm font-bold tracking-wide text-lime uppercase">
+                  {driedProducts.length} products
+                </p>
+                <h2 className="mt-1 font-display text-3xl font-bold md:text-4xl">
+                  Dried fruits &amp; nuts
+                </h2>
+                <p className="mt-2 max-w-sm text-sm text-white/80">
+                  Raisins, dates, figs, barberries, apricots, and Damask rose buds.
+                </p>
+              </div>
+            </Link>
+          </Reveal>
+          <Reveal delay={80}>
+            <Link
+              href="/products#boxed"
+              className="group relative block min-h-72 overflow-hidden rounded-[2rem] shadow-xl shadow-forest/15"
+            >
+              <Image
+                src={withBasePath("/products/boxed-macaron.jpg")}
+                alt="Boxed macaron confectionery"
+                fill
+                sizes="(max-width: 1024px) 100vw, 560px"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/30 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-7 text-white">
+                <p className="text-sm font-bold tracking-wide text-lime uppercase">
+                  {boxedProducts.length} products
+                </p>
+                <h2 className="mt-1 font-display text-3xl font-bold md:text-4xl">
+                  Boxed confectionery
+                </h2>
+                <p className="mt-2 max-w-sm text-sm text-white/80">
+                  Colour-coded gift boxes for retail shelves and seasonal ranges.
+                </p>
+              </div>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="px-5 py-16 md:px-8">
         <div className="mx-auto grid w-full max-w-6xl gap-6 md:grid-cols-3">
           {perks.map((perk, index) => (
             <Reveal key={perk.title} delay={index * 100}>
-              <div className="h-full rounded-3xl bg-mint p-7 transition-all duration-300 hover:-translate-y-1 hover:bg-mint-deep">
+              <div className="h-full rounded-3xl border-2 border-leaf/15 bg-mint p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-leaf hover:bg-mint-deep hover:shadow-lg hover:shadow-leaf/15">
                 <span className="flex size-12 items-center justify-center rounded-2xl bg-leaf text-white shadow-md shadow-leaf/30">
                   <perk.icon className="size-6" aria-hidden />
                 </span>
@@ -215,7 +350,7 @@ export default function HomePage() {
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-sm font-bold tracking-wide text-leaf uppercase">
-                Customer favourites
+                From the catalogue
               </p>
               <h2 className="mt-2 font-display text-4xl font-bold text-forest md:text-5xl">
                 Fresh finds from our range
@@ -240,7 +375,37 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-5 pb-24 md:px-8">
+      <section className="bg-mint/70 px-5 py-20 md:px-8">
+        <div className="mx-auto w-full max-w-6xl">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-bold tracking-wide text-leaf uppercase">
+              Who we supply
+            </p>
+            <h2 className="mt-2 font-display text-4xl font-bold text-forest md:text-5xl">
+              Built for trade buyers
+            </h2>
+          </Reveal>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {audiences.map((item, index) => (
+              <Reveal key={item.title} delay={index * 90}>
+                <div className="h-full rounded-3xl bg-white p-7 shadow-md ring-2 ring-leaf/10 transition-all duration-300 hover:-translate-y-1 hover:ring-leaf">
+                  <span className="flex size-12 items-center justify-center rounded-2xl bg-lime text-forest">
+                    <item.icon className="size-6" aria-hidden />
+                  </span>
+                  <h3 className="mt-5 font-display text-2xl font-semibold text-forest">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-forest/70">
+                    {item.text}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 py-20 md:px-8">
         <div className="mx-auto w-full max-w-6xl">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-bold tracking-wide text-leaf uppercase">
@@ -253,7 +418,7 @@ export default function HomePage() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {steps.map((step, index) => (
               <Reveal key={step.title} delay={index * 110}>
-                <div className="relative h-full rounded-3xl border border-border bg-white p-7 shadow-sm">
+                <div className="relative h-full rounded-3xl border-2 border-leaf/20 bg-white p-7 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-leaf hover:shadow-lg">
                   <span className="absolute -top-4 right-6 flex size-9 items-center justify-center rounded-full bg-lime font-display text-lg font-bold text-forest">
                     {index + 1}
                   </span>
@@ -271,9 +436,42 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-5 pb-24 md:px-8">
+      <section className="px-5 pb-8 md:px-8">
+        <div className="mx-auto w-full max-w-3xl">
+          <Reveal className="text-center">
+            <p className="text-sm font-bold tracking-wide text-leaf uppercase">
+              Questions
+            </p>
+            <h2 className="mt-2 font-display text-4xl font-bold text-forest">
+              Before you enquire
+            </h2>
+          </Reveal>
+          <div className="mt-8 space-y-3">
+            {faqs.map((item) => (
+              <details
+                key={item.q}
+                className="group rounded-2xl border-2 border-leaf/15 bg-white px-5 py-4 shadow-sm open:border-leaf open:bg-mint"
+              >
+                <summary className="cursor-pointer list-none font-display text-lg font-semibold text-forest marker:content-none">
+                  <span className="flex items-center justify-between gap-4">
+                    {item.q}
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-lime text-lg font-bold text-forest transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-forest/75">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 py-16 md:px-8">
         <Reveal>
-          <div className="relative mx-auto w-full max-w-6xl overflow-hidden rounded-[2.5rem] bg-forest px-8 py-14 text-center text-white md:px-16 md:py-20">
+          <div className="relative mx-auto w-full max-w-6xl overflow-hidden rounded-[2.5rem] bg-forest px-8 py-14 text-center text-white shadow-2xl shadow-forest/25 md:px-16 md:py-20">
             <div
               className="pointer-events-none absolute -top-24 -left-16 size-72 rounded-full bg-leaf/50 blur-3xl"
               aria-hidden

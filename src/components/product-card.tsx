@@ -11,7 +11,7 @@ type ProductCardProps = {
 export function ProductCard({ product, index = 0 }: ProductCardProps) {
   return (
     <article
-      className="product-card group flex flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-leaf/40 hover:shadow-xl hover:shadow-leaf/10"
+      className="product-card group flex flex-col overflow-hidden rounded-3xl border-2 border-leaf/10 bg-white shadow-md transition-all duration-300 hover:-translate-y-2 hover:border-leaf hover:shadow-xl hover:shadow-leaf/20"
       style={{ animationDelay: `${Math.min(index, 12) * 55}ms` }}
     >
       <div className="relative aspect-square overflow-hidden bg-mint">
@@ -22,7 +22,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
         />
-        <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-leaf shadow-sm">
+        <span className="absolute top-3 left-3 rounded-full bg-lime px-3 py-1 text-xs font-bold text-forest shadow-sm">
           {product.category === "dried" ? "Dried & nuts" : "Boxed"}
         </span>
       </div>
@@ -36,7 +36,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
               {product.nameFa}
             </p>
           </div>
-          <p className="shrink-0 rounded-full bg-mint px-3 py-1 text-sm font-bold text-leaf">
+          <p className="shrink-0 rounded-full bg-leaf px-3 py-1 text-sm font-bold text-white">
             {formatPrice(product.priceGbp)}
           </p>
         </div>
