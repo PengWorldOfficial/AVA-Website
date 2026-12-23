@@ -34,9 +34,11 @@ All catalogue SKUs use a **£10.00** placeholder price for trade enquiry only.
 
 ## Deploy (GitHub Pages)
 
-The site is exported as static files (`output: "export"`) and published by `.github/workflows/deploy.yml` on every push to `main`. In the repo settings, set **Pages > Source** to **GitHub Actions**.
+GitHub Pages publishes the files on `main`. `.github/workflows/deploy.yml` rebuilds the static export into the repo root whenever the site source changes. `.nojekyll` stops GitHub from turning `README.md` into the homepage.
 
-The workflow builds with `NEXT_PUBLIC_BASE_PATH=/AVA-Website`, so the live URL is `https://pengworldofficial.github.io/AVA-Website/`. To preview that build locally:
+Live URL: `https://pengworldofficial.github.io/AVA-Website/`
+
+To preview that build locally:
 
 ```bash
 NEXT_PUBLIC_BASE_PATH=/AVA-Website npm run build   # outputs to ./out
