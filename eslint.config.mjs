@@ -12,6 +12,13 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Published GitHub Pages files copied to the repo root.
+    "_next/**",
+    "_not-found/**",
+    "404/**",
+    "contact/**",
+    "products/**",
+    "*.html",
   ]),
 ]);
 

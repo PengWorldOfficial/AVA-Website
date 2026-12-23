@@ -7,7 +7,6 @@ import {
   Leaf,
   MessageSquareText,
   PackageCheck,
-  Sparkles,
   Truck,
 } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
@@ -95,11 +94,7 @@ export default function HomePage() {
 
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pt-14 pb-20 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-20 lg:pb-28">
           <div className="hero-copy">
-            <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-leaf shadow-sm ring-1 ring-leaf/20">
-              <Sparkles className="size-4" aria-hidden />
-              Wholesale dried fruits &amp; nuts
-            </p>
-            <h1 className="mt-6 font-display text-5xl leading-[1.02] font-bold tracking-tight text-forest sm:text-6xl lg:text-7xl">
+            <h1 className="font-display text-5xl leading-[1.02] font-bold tracking-tight text-forest sm:text-6xl lg:text-7xl">
               Iranian harvests,{" "}
               <span className="relative inline-block text-leaf">
                 fresh
