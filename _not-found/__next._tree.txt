@@ -1,4 +1,4 @@
-:HL["/AVA-Website/_next/static/chunks/2rcj4bh2h0cqp.css","style"]
+:HL["/AVA-Website/_next/static/chunks/3r080w985zkup.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"7stlfjYBDDO7r8nWsaUQ9","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"QlZ4h5YWVH68RzNh12KcG","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

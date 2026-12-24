@@ -1,7 +1,7 @@
-:HL["/AVA-Website/_next/static/chunks/2rcj4bh2h0cqp.css","style"]
+:HL["/AVA-Website/_next/static/chunks/3r080w985zkup.css","style"]
 :HL["/AVA-Website/_next/static/media/03bda585a99c6450-s.p.201ddt4no241u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/AVA-Website/_next/static/media/5c285b27cdda1fe8-s.p.2_mbdogr7ni8i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"id","t":"d","k":"boxed-fruit","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"products","h":131136,"c":"$Q2"}]]
-0:{"b":"7stlfjYBDDO7r8nWsaUQ9","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"QlZ4h5YWVH68RzNh12KcG","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
