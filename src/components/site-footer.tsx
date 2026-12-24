@@ -8,7 +8,6 @@ const explore = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/products", label: "Products" },
-  { href: "/enquiry", label: "Enquiry basket" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

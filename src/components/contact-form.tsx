@@ -5,34 +5,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useEnquiry } from "@/components/enquiry-provider";
 import { contactDetails } from "@/data/contact";
 
-function basketMessage(
-  items: { qty: number; product: { nameEn: string } }[],
-) {
-  if (items.length === 0) return "";
-  return [
-    "Please quote these lines:",
-    ...items.map((item) => `- ${item.product.nameEn} × ${item.qty}`),
-    "",
-    "Delivery area:",
-  ].join("\n");
-}
-
 export function ContactForm() {
-  const { items } = useEnquiry();
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const draft = basketMessage(items);
-  const messageValue = message ?? draft;
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!name.trim() || !email.trim() || !messageValue.trim()) {
+    if (!name.trim() || !email.trim() || !message.trim()) {
       setError("Please add your name, email, and a short message.");
       return;
     }
@@ -46,7 +30,7 @@ export function ContactForm() {
         `Company: ${company.trim() || "—"}`,
         `Email: ${email.trim()}`,
         "",
-        messageValue.trim(),
+        message.trim(),
       ].join("\n"),
     );
     window.location.href = `mailto:${contactDetails.email}?subject=${subject}&body=${body}`;
@@ -107,7 +91,7 @@ export function ContactForm() {
           id="message"
           name="message"
           rows={5}
-          value={messageValue}
+          value={message}
           onChange={(e) => setMessage(e.target.value)}
           className="min-h-32 rounded-xl border-input bg-mint/50 px-3.5 text-forest placeholder:text-forest/40 focus-visible:bg-white"
           placeholder="Tell us about volumes, SKUs, or delivery needs."

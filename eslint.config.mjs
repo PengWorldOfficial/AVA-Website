@@ -18,7 +18,6 @@ const eslintConfig = defineConfig([
     "404/**",
     "about/**",
     "contact/**",
-    "enquiry/**",
     "products/**",
     "*.html",
   ]),

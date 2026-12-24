@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AddToEnquiry } from "@/components/add-to-enquiry";
 import { ProductCard } from "@/components/product-card";
 import { allProducts, formatPrice } from "@/data/products";
 import { withBasePath } from "@/lib/utils";
@@ -76,13 +75,12 @@ export default async function ProductPage({
                 Placeholder
               </span>
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <AddToEnquiry productId={product.id} className="h-12 px-6 text-base" />
+            <div className="mt-8">
               <Link
-                href="/enquiry"
-                className="inline-flex h-12 items-center border-2 border-forest px-6 text-base font-bold text-forest hover:bg-mint"
+                href="/contact"
+                className="inline-flex h-12 items-center bg-forest px-6 text-base font-bold text-white hover:bg-leaf"
               >
-                View enquiry basket
+                Ask for a quote
               </Link>
             </div>
             <Link href="/products" className="mt-6 text-sm font-semibold text-leaf hover:underline">

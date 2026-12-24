@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AddToEnquiry } from "@/components/add-to-enquiry";
 import type { Product } from "@/data/products";
 import { formatPrice } from "@/data/products";
 import { withBasePath } from "@/lib/utils";
@@ -50,15 +49,12 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           </p>
         ) : null}
         <p className="text-sm leading-relaxed text-forest/70">{product.description}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-          <AddToEnquiry productId={product.id} />
-          <Link
-            href={`/products/${product.id}`}
-            className="text-sm font-semibold text-leaf underline-offset-4 hover:underline"
-          >
-            View details
-          </Link>
-        </div>
+        <Link
+          href={`/products/${product.id}`}
+          className="mt-auto pt-2 text-sm font-semibold text-leaf underline-offset-4 hover:underline"
+        >
+          View details
+        </Link>
       </div>
     </article>
   );

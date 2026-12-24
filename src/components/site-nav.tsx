@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ShoppingBasket, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { useEnquiry } from "@/components/enquiry-provider";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -32,9 +31,8 @@ function isActive(pathname: string, href: string) {
 
 export function SiteNav() {
   const pathname = usePathname();
-  const { count } = useEnquiry();
   const [open, setOpen] = useState(false);
-  const basketActive = isActive(pathname, "/enquiry");
+  const onContact = isActive(pathname, "/contact");
 
   return (
     <div className="flex items-center gap-2">
@@ -63,20 +61,16 @@ export function SiteNav() {
       </nav>
 
       <Link
-        href="/enquiry"
-        aria-current={basketActive ? "page" : undefined}
+        href="/contact"
+        aria-current={onContact ? "page" : undefined}
         className={cn(
-          "relative inline-flex h-10 items-center gap-2 rounded-full border-2 px-3 text-sm font-semibold",
-          basketActive
+          "hidden h-10 items-center rounded-full border-2 px-4 text-sm font-semibold sm:inline-flex",
+          onContact
             ? "border-leaf bg-lime text-forest"
-            : "border-forest bg-forest text-white hover:bg-leaf hover:border-leaf",
+            : "border-forest bg-forest text-white hover:border-leaf hover:bg-leaf",
         )}
       >
-        <ShoppingBasket className="size-4" aria-hidden />
-        <span className="hidden sm:inline">Enquiry</span>
-        <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-lime px-1.5 text-xs font-bold text-forest">
-          {count}
-        </span>
+        Trade enquiry
       </Link>
 
       <button

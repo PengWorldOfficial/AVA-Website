@@ -23,8 +23,8 @@ export default function ProductsPage() {
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/80">
               Dried fruits and nuts from Iran, plus boxed confectionery. Every
-              price is a £10.00 placeholder. Open a product for details, or add
-              lines to the enquiry basket.
+              price is a £10.00 placeholder. Open a product for details, then
+              send a trade enquiry.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#dried" className="bg-lime px-5 py-2.5 text-sm font-bold text-forest hover:bg-white">
@@ -53,7 +53,7 @@ export default function ProductsPage() {
           {[
             ["Placeholder prices", "Every line is shown at £10.00 for now. Ask for a wholesale quote before you order."],
             ["Bulk or boxed", "Dried fruit and nuts suit bulk and private label. Boxed lines are for gift and retail ranges."],
-            ["Tell us the volume", "Add quantities in the enquiry basket so the quote matches the order."],
+            ["Tell us the volume", "Include the products, quantities, and delivery area in your enquiry."],
           ].map(([title, text]) => (
             <div key={title}>
               <h2 className="font-display text-2xl font-semibold text-forest">{title}</h2>
@@ -112,8 +112,8 @@ export default function ProductsPage() {
       <section className="bg-lime px-5 py-14 md:px-8">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-5 md:flex-row md:items-center">
           <h2 className="font-display text-4xl font-bold text-forest">Need a quote for these lines?</h2>
-          <Link href="/enquiry" className="bg-forest px-6 py-3 text-sm font-bold text-white hover:bg-leaf">
-            Review enquiry basket
+          <Link href="/contact" className="bg-forest px-6 py-3 text-sm font-bold text-white hover:bg-leaf">
+            Start a trade enquiry
           </Link>
         </div>
       </section>

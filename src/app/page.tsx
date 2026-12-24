@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: "How do I place a wholesale order?",
-    a: "Add lines to the enquiry basket, or send a trade enquiry with the products, quantities, and delivery area. We reply with a quote before anything is confirmed.",
+    a: "Send a trade enquiry with the products, quantities, and delivery area. We reply with a quote before anything is confirmed.",
   },
   {
     q: "What is in the catalogue?",
@@ -56,43 +56,94 @@ const faqs = [
 export default function HomePage() {
   return (
     <>
-      <section className="relative min-h-[78vh] overflow-hidden bg-forest text-white">
-        <Image
-          src={withBasePath("/hero-dried-fruit.jpg")}
-          alt="Bowls of Iranian dried fruits, nuts, and pulses"
-          fill
-          priority
-          sizes="100vw"
-          className="hero-visual object-cover"
+      <section className="relative overflow-hidden bg-gradient-to-b from-mint via-white to-white">
+        <div
+          className="leaf-pattern pointer-events-none absolute inset-0 opacity-70"
+          aria-hidden
         />
-        <div className="absolute inset-0 bg-forest/70" aria-hidden />
-        <div className="hero-copy relative mx-auto flex min-h-[78vh] w-full max-w-6xl flex-col justify-end px-5 py-16 md:px-8 md:py-20">
-          <p className="text-sm font-bold tracking-[0.2em] text-lime uppercase">
-            AVA Group · UK wholesale
-          </p>
-          <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[0.95] font-bold tracking-tight sm:text-7xl lg:text-8xl">
-            Iranian harvests,
-            <span className="block text-lime">fresh to the UK</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
-            Dried fruits, nuts, Damask rose buds, and boxed confectionery for
-            wholesalers, retailers, and foodservice. Catalogue prices are
-            placeholders while trade quotes are prepared.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/products"
-              className="inline-flex h-12 items-center gap-2 bg-lime px-6 text-base font-bold text-forest hover:bg-white"
-            >
-              Browse the catalogue
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <Link
-              href="/enquiry"
-              className="inline-flex h-12 items-center border-2 border-white px-6 text-base font-bold text-white hover:bg-white hover:text-forest"
-            >
-              Open enquiry basket
-            </Link>
+        <div
+          className="pointer-events-none absolute -top-32 -right-32 size-[28rem] rounded-full bg-lime/40 blur-3xl"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute -bottom-40 -left-24 size-96 rounded-full bg-leaf/15 blur-3xl"
+          aria-hidden
+        />
+
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pt-14 pb-20 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-20 lg:pb-28">
+          <div className="hero-copy">
+            <h1 className="font-display text-5xl leading-[1.02] font-bold tracking-tight text-forest sm:text-6xl lg:text-7xl">
+              Iranian harvests,{" "}
+              <span className="relative inline-block text-leaf">
+                fresh
+                <svg
+                  className="absolute -bottom-2 left-0 w-full text-lime"
+                  viewBox="0 0 200 12"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  aria-hidden
+                >
+                  <path
+                    d="M2 8c40-8 90-8 196-2"
+                    stroke="currentColor"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>{" "}
+              to the UK
+            </h1>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-forest/75">
+              AVA Group brings juicy dried fruits, golden nuts, and boxed
+              confectionery from Iran to British wholesale partners.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/products"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-leaf px-7 text-base font-semibold text-white shadow-lg shadow-leaf/30 hover:-translate-y-0.5 hover:bg-forest"
+              >
+                Shop the catalogue
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex h-12 items-center rounded-full border-2 border-leaf bg-white px-7 text-base font-semibold text-leaf hover:bg-mint hover:text-forest"
+              >
+                Trade enquiry
+              </Link>
+            </div>
+          </div>
+
+          <div className="hero-visual relative mx-auto w-full max-w-xl">
+            <div className="relative aspect-[4/3.4] overflow-hidden rounded-[2.5rem] border-8 border-white shadow-2xl shadow-forest/20 lg:rotate-2">
+              <Image
+                src={withBasePath("/hero-dried-fruit.jpg")}
+                alt="Bowls of Iranian dried fruits, nuts, and pulses"
+                fill
+                priority
+                sizes="(max-width: 1024px) 90vw, 560px"
+                className="object-cover"
+              />
+            </div>
+            <div className="float-slow absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl ring-1 ring-leaf/15 sm:-left-8">
+              <Image
+                src={withBasePath("/logo.png")}
+                alt=""
+                width={664}
+                height={753}
+                className="h-12 w-auto"
+              />
+              <div>
+                <p className="text-sm font-bold text-forest">Iranian origin</p>
+                <p className="text-xs text-forest/60">Imported &amp; distributed in the UK</p>
+              </div>
+            </div>
+            <div className="float-slower absolute -top-5 -right-2 rounded-2xl bg-lime px-4 py-3 text-forest shadow-xl sm:-right-6">
+              <p className="font-display text-lg leading-none font-bold">
+                {allProducts.length} lines
+              </p>
+              <p className="mt-0.5 text-xs font-semibold">in the catalogue</p>
+            </div>
           </div>
         </div>
       </section>
@@ -210,8 +261,8 @@ export default function HomePage() {
               Enquiry, quote, then delivery
             </h2>
             <p className="mt-4 text-forest/75">
-              Nothing is ordered from the basket alone. It builds the list you
-              send us, and we reply with trade pricing.
+              Send the products, volumes, and delivery details. We reply with
+              trade pricing before anything is confirmed.
             </p>
             <Link
               href="/about"
@@ -223,9 +274,9 @@ export default function HomePage() {
           </Reveal>
           <div className="grid gap-4">
             {[
-              ["01", "Build a list", "Open a product, add it to the enquiry basket, and set the quantities you want quoted."],
-              ["02", "Send the enquiry", "Continue to the contact form. The selected lines are filled into the message."],
-              ["03", "Receive a quote", "We come back with trade pricing for those lines, volumes, and delivery."],
+              ["01", "Tell us what you need", "Share the products, volumes, and delivery details through the trade enquiry."],
+              ["02", "Get a wholesale quote", "We come back with trade pricing for those lines and your schedule."],
+              ["03", "We deliver", "Your order is packed and distributed from the UK, ready to sell."],
             ].map(([number, title, text]) => (
               <Reveal key={number}>
                 <div className="grid grid-cols-[auto_1fr] gap-4 bg-white p-5">
@@ -272,15 +323,15 @@ export default function HomePage() {
               Ready to ask for a quote?
             </h2>
             <p className="mt-2 max-w-xl text-forest/80">
-              Add the lines you want, then send the enquiry. Contact details on
-              this site are still placeholders.
+              Send the products and volumes you want. Contact details on this
+              site are still placeholders.
             </p>
           </div>
           <Link
-            href="/enquiry"
+            href="/contact"
             className="inline-flex h-12 items-center bg-forest px-6 text-base font-bold text-white hover:bg-leaf"
           >
-            Review enquiry basket
+            Start a trade enquiry
           </Link>
         </div>
       </section>

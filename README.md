@@ -24,7 +24,6 @@ Open [http://127.0.0.1:43123](http://127.0.0.1:43123). The dev server binds to `
 | `/about` | Who AVA Group is and how trade enquiries work |
 | `/products` | Dried fruits & nuts + boxed confectionery |
 | `/products/[id]` | One page per catalogue line |
-| `/enquiry` | Browser enquiry basket |
 | `/contact` | Placeholder contact details + mailto form |
 
 All catalogue SKUs use a **£10.00** placeholder price for trade enquiry only.
